@@ -49,3 +49,40 @@
     background: rgba(255, 255, 255, 0.92);
     backdrop-filter: blur(8px);
 }
+/* CIVIX STUDENT PHOTO */
+.hero-visual {
+    position: relative;
+    overflow: hidden;
+    min-height: 430px;
+    border-radius: 28px;
+    isolation: isolate;
+}
+
+.civix-students-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 28px;
+    z-index: 0;
+}
+
+/* Keep decorative elements above the photo */
+.hero-visual .visual-ring,
+.hero-visual .opportunity-card,
+.hero-visual .float-chip {
+    z-index: 2;
+}
+
+.hero-visual .visual-ring {
+    pointer-events: none;
+}
+
+/* Make the opportunity card readable */
+.hero-visual .opportunity-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+}
