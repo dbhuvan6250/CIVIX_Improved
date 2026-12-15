@@ -12,3 +12,40 @@
 @media(max-width:850px){.hero-layout{gap:15px}.feature-layout{grid-template-columns:1fr 1fr}.feature-layout .btn{grid-column:1/-1;justify-self:start}.about-intro{gap:30px}}
 @media(max-width:700px){.container{width:min(100% - 34px,560px)}.site-header{height:70px}.brand-mark{width:38px;height:38px}.menu-toggle{display:block}.nav-links{display:none;position:absolute;top:69px;left:0;right:0;background:#fff;padding:20px 24px 24px;flex-direction:column;align-items:stretch;gap:19px;border-bottom:1px solid var(--line);box-shadow:0 12px 22px #193d3010}.nav-links.open{display:flex}.nav-cta{text-align:center}.hero{padding:55px 0 38px}.hero-layout{grid-template-columns:1fr;gap:10px}.hero h1{font-size:clamp(41px,11vw,54px);letter-spacing:-2px}.hero-text{font-size:14px}.hero-visual{height:325px}.visual-ring{width:295px;height:295px}.ring-two{width:235px;height:235px}.opportunity-card{width:210px;height:260px;padding:23px}.opportunity-card strong{font-size:26px}.chip-top{right:0;top:18px}.chip-bottom{left:0;bottom:15px}.float-chip{padding:10px 12px}.trust-row{gap:10px;margin-top:27px}.stats-grid{padding:22px 0}.stats-grid strong{font-size:21px}.stats-grid span{font-size:9px}.section{padding:62px 0}.section-heading h2,.feature-layout h2{font-size:28px}.steps-grid,.about-grid{grid-template-columns:1fr}.step-card{min-height:175px}.feature-strip{padding:48px 0}.feature-layout{grid-template-columns:1fr;gap:16px}.feature-layout .btn{grid-column:auto}.cta-band{margin-top:45px;margin-bottom:55px;padding:28px 24px;display:grid}.cta-band h2{font-size:28px}.page-hero{padding:48px 0 37px}.page-hero h1{font-size:38px;letter-spacing:-1.7px}.about-intro{grid-template-columns:1fr;gap:8px;padding-top:43px}.about-lead h2{font-size:25px}.about-grid{padding-top:20px;padding-bottom:45px}.about-callout{display:grid;padding-bottom:55px}.about-callout h2{font-size:24px}.directory-wrap{padding-top:25px;padding-bottom:55px}.search-bar{align-items:stretch;flex-wrap:wrap}.search-field{flex-basis:100%}.search-bar>.btn{flex:1}.directory-toolbar{align-items:flex-start;flex-direction:column}.directory-card{align-items:flex-start;flex-direction:column;padding:18px}.directory-card-action{width:100%}.directory-card-action .btn{width:100%}.directory-facts{gap:20px}.form-wrap,.results-wrap{padding-top:24px;padding-bottom:55px}.profile-form{padding:22px 17px}.form-grid{grid-template-columns:1fr;gap:14px;margin-bottom:28px}.scheme-grid{grid-template-columns:1fr}.results-summary{gap:12px;padding:15px;align-items:flex-start;flex-direction:column}.footer-inner{grid-template-columns:1fr;gap:20px}.footer-note,.footer-bottom{grid-column:auto}.chat-widget{right:12px;bottom:12px}.chat-panel{width:min(340px,calc(100vw - 24px));height:min(440px,70vh)}}
 
+/* CIVIX STUDENT PHOTO */
+.hero-visual {
+    position: relative;
+    overflow: hidden;
+    min-height: 430px;
+    border-radius: 28px;
+    isolation: isolate;
+}
+
+.civix-students-photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    border-radius: 28px;
+    z-index: 0;
+}
+
+/* Keep decorative elements above the photo */
+.hero-visual .visual-ring,
+.hero-visual .opportunity-card,
+.hero-visual .float-chip {
+    z-index: 2;
+}
+
+.hero-visual .visual-ring {
+    pointer-events: none;
+}
+
+/* Make the opportunity card readable */
+.hero-visual .opportunity-card {
+    position: relative;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(8px);
+}
