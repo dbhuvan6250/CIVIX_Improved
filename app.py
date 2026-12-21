@@ -188,7 +188,7 @@ def chatbot_reply(message):
                 return response.text.strip()
 
         except Exception as e:
-            print("Gemini API Error:", e)
+            print("Gemini API Error:",reper(e))ply(message);
 
     # 3. Fallback response
     return (
