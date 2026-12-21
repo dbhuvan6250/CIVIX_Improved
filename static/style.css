@@ -1572,3 +1572,7 @@ button {
         min-width: 40%;
     }
 }
+/* Ensure the chatbot closes properly */
+.chat-panel[hidden] {
+    display: none !important;
+}
