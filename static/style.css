@@ -286,6 +286,7 @@ main {
 }
 
 /* HERO IMAGE */
+/* HERO IMAGE */
 
 .hero-layout > .civix-students-photo {
     width: 100%;
@@ -326,7 +327,7 @@ main {
 .opportunity-card {
     position: absolute;
     z-index: 4;
-    right: -20px;
+    right: 10px;
     bottom: 15px;
     width: 155px;
     padding: 17px;
@@ -398,12 +399,12 @@ main {
 
 .chip-top {
     top: 20px;
-    right: -15px;
+    right: 10px;
 }
 
 .chip-bottom {
     bottom: 20px;
-    left: 0;
+    left: 10px;
 }
 
 /* STATISTICS */
