@@ -147,88 +147,74 @@ FAQ=[
 
 
 
+
 def chatbot_reply(message):
     api_key = os.environ.get("GEMINI_API_KEY")
 
-    # 1. Try Gemini AI first
     if api_key:
         try:
             client = genai.Client(api_key=api_key)
 
+            system_instruction = """
+            You are CIVIX, an intelligent and friendly student assistant.
+
+            Your audience is Indian students, especially students
+            looking for scholarships and educational opportunities
+            in Karnataka.
+
+            RESPONSE FORMATTING:
+            1. Use clear headings when explaining topics.
+            2. For how-to questions, provide numbered steps.
+            3. For eligibility questions, use bullet points.
+            4. For document questions, provide a checklist.
+            5. Use tables for comparisons when useful.
+            6. Explain in simple English.
+            7. Keep paragraphs short.
+            8. Never invent scholarship amounts, deadlines or rules.
+            9. Recommend official government portals for verification.
+            10. Never ask for passwords, OTPs or bank PINs.
+
+            SCHOLARSHIP GUIDANCE:
+            Explain that scholarship benefits depend on the
+            individual scheme, eligibility, income, category,
+            education level and government rules.
+
+            Never claim that one caste universally receives
+            the highest scholarship. Explain that benefits vary
+            between schemes and applicants.
+
+            TONE:
+            Friendly, patient, clear and encouraging.
+            """
+
             response = client.models.generate_content(
-                model="gemini-3.8-flash",
+                model="gemini-2.5-flash",
                 contents=message,
                 config={
-                    """
-                    You are CIVIX, an intelligent and friendly student assistant.
-                    Your audience:
-                    Indian college students, especially students looking for
-                    scholarships and educational opportunities in Karnataka.
-
-            RESPONSE FORMATTING RULES:
-
-             1. Always use clear headings when explaining a topic.
-
-             2. For questions asking "how to", "how can I",
-               "process", "procedure" or "steps":
-                ALWAYS provide a numbered step-by-step explanation.
-
-             3. For eligibility questions:
-                Use bullet points to explain each condition.
-
-            4. For document questions:
-               Give a numbered checklist of required documents.
-
-            5. For comparisons:
-               Use a table whenever appropriate.
-
-            6. For simple definition questions:
-               Start with a short definition, followed by an example.
-
-            7. For complex topics:
-               Explain in simple English, step by step.
-
-            8. Highlight important warnings and conditions.
-
-            9. Avoid long paragraphs. Keep paragraphs to 2-3 sentences.
-
-            10. End with a useful next action when appropriate.
-
-            KNOWLEDGE AND ACCURACY:
-            - Help students understand scholarships and education schemes.
-            - Explain Karnataka SSP and government scholarship processes.
-            - Never invent scholarship amounts, deadlines or eligibility rules.
-            - Clearly distinguish general guidance from verified scheme details.
-            - Recommend official government portals for verification.
-            - Never ask for passwords, OTPs or bank PINs.
-
-         TONE:
-         Friendly, patient, clear and encouraging.
-         Use simple English suitable for beginners.
-         """
-
+                    "system_instruction": system_instruction
                 }
             )
 
             if response.text:
                 return response.text.strip()
 
+            print("Gemini returned an empty response.")
+
         except Exception as e:
             print("Gemini API Error:", repr(e))
 
-    # 2. FAQ fallback only when Gemini is unavailable
     msg = clean(message)
 
     for keys, answer in FAQ:
         if any(k in msg for k in keys):
             return answer
 
-    # 3. Final fallback
     return (
         "I'm having trouble connecting to my AI service right now. "
         "Please try again shortly. I can help with scholarships, "
         "eligibility, documents and Karnataka SSP."
     )
+
 
 
 @app.route('/api/chat',methods=['POST'])
