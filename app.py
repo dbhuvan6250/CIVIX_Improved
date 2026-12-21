@@ -146,17 +146,11 @@ FAQ=[
  (('contact','help'), 'Please use the official department or scholarship portal for application-specific support. Do not share passwords, OTPs or bank PINs in this chat.')]
 
 
+
 def chatbot_reply(message):
-    msg = clean(message)
-
-    # 1. Check predefined FAQ answers first
-    for keys, answer in FAQ:
-        if any(k in msg for k in keys):
-            return answer
-
-    # 2. Connect to Google Gemini AI
     api_key = os.environ.get("GEMINI_API_KEY")
 
+    # 1. Try Gemini AI first
     if api_key:
         try:
             client = genai.Client(api_key=api_key)
@@ -166,20 +160,27 @@ def chatbot_reply(message):
                 contents=message,
                 config={
                     "system_instruction": """
-                    You are CIVIX, an AI student scholarship assistant.
+                    You are CIVIX, an intelligent and friendly student
+                    scholarship assistant.
 
-                    Your responsibilities:
+                    Your role:
                     - Help students understand scholarships.
-                    - Explain eligibility requirements.
-                    - Guide students about Karnataka SSP.
-                    - Explain required documents and application steps.
-                    - Give simple and student-friendly answers.
+                    - Explain eligibility in simple language.
+                    - Guide students through Karnataka SSP.
+                    - Explain government schemes, documents and applications.
+                    - Help students understand education opportunities.
+                    - Give detailed, step-by-step answers when requested.
 
-                    Important rules:
-                    - Never invent scholarship amounts, eligibility rules or deadlines.
-                    - Ask students to verify information through official portals.
+                    Answering rules:
+                    - Understand the complete question before answering.
+                    - Give a different, relevant answer for each question.
+                    - Avoid repeating generic responses.
+                    - Use simple English.
+                    - Explain difficult concepts with examples.
+                    - Never invent scholarship amounts, deadlines or eligibility.
+                    - Clearly distinguish verified facts from general guidance.
+                    - Recommend official government sources for verification.
                     - Never request passwords, OTPs or bank PINs.
-                    - Keep answers clear, helpful and concise.
                     """
                 }
             )
@@ -188,15 +189,22 @@ def chatbot_reply(message):
                 return response.text.strip()
 
         except Exception as e:
-            print("Gemini API Error:",reper(e))ply(message);
+            print("Gemini API Error:", repr(e))
 
-    # 3. Fallback response
+    # 2. FAQ fallback only when Gemini is unavailable
+    msg = clean(message)
+
+    for keys, answer in FAQ:
+        if any(k in msg for k in keys):
+            return answer
+
+    # 3. Final fallback
     return (
-        "I'm CIVIX, your student scholarship assistant. "
-        "I can help with registration, eligibility, documents, "
-        "Karnataka SSP and scholarship application steps. "
-        "Please try again later if AI assistance is unavailable."
+        "I'm having trouble connecting to my AI service right now. "
+        "Please try again shortly. I can help with scholarships, "
+        "eligibility, documents and Karnataka SSP."
     )
+
 
 @app.route('/api/chat',methods=['POST'])
 def chat():
