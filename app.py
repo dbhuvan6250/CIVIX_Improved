@@ -1,3 +1,7 @@
+from dotenv import load_dotenv
+from google import genai
+
+load_dotenv()
 import os, re, sqlite3
 from pathlib import Path
 from datetime import datetime
@@ -141,22 +145,58 @@ FAQ=[
  (('apply','application','deadline','last date'), 'Open the official application link shown on a scholarship card and check the current application window. CIVIX does not guarantee that an application is open.'),
  (('contact','help'), 'Please use the official department or scholarship portal for application-specific support. Do not share passwords, OTPs or bank PINs in this chat.')]
 
+
 def chatbot_reply(message):
-    msg=clean(message)
-    for keys,answer in FAQ:
-        if any(k in msg for k in keys): return answer
-    # Optional OpenAI-compatible API integration; FAQ fallback works without credentials.
-    api_key=os.environ.get('OPENAI_API_KEY')
+    msg = clean(message)
+
+    # 1. Check predefined FAQ answers first
+    for keys, answer in FAQ:
+        if any(k in msg for k in keys):
+            return answer
+
+    # 2. Connect to Google Gemini AI
+    api_key = os.environ.get("GEMINI_API_KEY")
+
     if api_key:
         try:
-            from openai import OpenAI
-            client=OpenAI(api_key=api_key)
-            response=client.chat.completions.create(model=os.environ.get('OPENAI_MODEL','gpt-4o-mini'),
-                messages=[{'role':'system','content':'You are CIVIX, a student scholarship information assistant. Be concise. Never invent eligibility rules, amounts or deadlines. Tell users to verify details on official government portals. Never request OTPs, passwords or bank PINs.'},{'role':'user','content':message}], max_tokens=250)
-            return response.choices[0].message.content.strip()
-        except Exception:
-            pass
-    return 'I can help with registration, eligibility, documents, Karnataka SSP and application steps. Please ask one of these questions, or check the official scheme notification for exact rules.'
+            client = genai.Client(api_key=api_key)
+
+            response = client.models.generate_content(
+                model="gemini-3.8-flash",
+                contents=message,
+                config={
+                    "system_instruction": """
+                    You are CIVIX, an AI student scholarship assistant.
+
+                    Your responsibilities:
+                    - Help students understand scholarships.
+                    - Explain eligibility requirements.
+                    - Guide students about Karnataka SSP.
+                    - Explain required documents and application steps.
+                    - Give simple and student-friendly answers.
+
+                    Important rules:
+                    - Never invent scholarship amounts, eligibility rules or deadlines.
+                    - Ask students to verify information through official portals.
+                    - Never request passwords, OTPs or bank PINs.
+                    - Keep answers clear, helpful and concise.
+                    """
+                }
+            )
+
+            if response.text:
+                return response.text.strip()
+
+        except Exception as e:
+            print("Gemini API Error:", e)
+
+    # 3. Fallback response
+    return (
+        "I'm CIVIX, your student scholarship assistant. "
+        "I can help with registration, eligibility, documents, "
+        "Karnataka SSP and scholarship application steps. "
+        "Please try again later if AI assistance is unavailable."
+    )
 
 @app.route('/api/chat',methods=['POST'])
 def chat():
